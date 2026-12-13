@@ -24,10 +24,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Deps
+        # Homebrew's auto-update is the slowest and least predictable thing on a
+        # hosted runner: it has stalled this step for ~50 min with no output.
+        # Only bison and pkg-config actually need brew (meson and ninja ship as
+        # wheels), and a 20 min cap turns any repeat stall into a fast failure
+        # instead of eating the job's 90 min budget.
+        timeout-minutes: 20
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+          HOMEBREW_NO_ENV_HINTS: "1"
         run: |
-          brew install meson ninja bison pkg-config || true
+          set -x
+          brew install bison pkg-config
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install -q mako pyyaml packaging setuptools meson
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check mako pyyaml packaging setuptools meson ninja
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
       - name: Build
