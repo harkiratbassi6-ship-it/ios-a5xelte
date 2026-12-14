@@ -23,3 +23,4 @@ nvram.txt*
 *.blob
 *.adt
 payload*.bin
+herolte-drop.bin
