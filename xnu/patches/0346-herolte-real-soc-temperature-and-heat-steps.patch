@@ -99,14 +99,14 @@ index 9656621..c449d4a 100644
 +	 * about one code per degree (this phone: 48/104, 47/103, 42/100, 46/102). 0331 took bits 7:0 and 15:8, 85 C at code
 +	 * ~205: a slope 2.9 times too flat. Its "61 C" was ~115 C (boot-20261213), and its 80 C limit never came. Now in
 +	 * steps, by the hottest of the four, each left again 8 C under its mark:
-+	 *   herowarm=70     Mongoose to 1976 MHz (912.5 mV) when it runs faster
-+	 *   herohot=80      Mongoose to the bootloader's rate and voltage (728 MHz)
-+	 *   heroveryhot=90  the Mongoose cores out of the scheduler as well: only the A53s run
-+	 *   herocrit=105    power off (herolte_power_down), after three readings in a row
++	 *   herowarm=60     Mongoose to 1976 MHz (912.5 mV) when it runs faster
++	 *   herohot=72      Mongoose to the bootloader's rate and voltage (728 MHz)
++	 *   heroveryhot=85  the Mongoose cores out of the scheduler as well: only the A53s run
++	 *   herocrit=100    power off (herolte_power_down), after three readings in a row
 +	 * herotmu=0: no TMU read at all, and none of it.
  	 */
 -	uint32_t hot = 80, tmu_on = 1;
-+	uint32_t warm = 70, hot = 80, veryhot = 90, crit = 105, tmu_on = 1;
++	uint32_t warm = 60, hot = 72, veryhot = 85, crit = 100, tmu_on = 1;
 +	PE_parse_boot_argn("herowarm", &warm, sizeof(warm));
  	PE_parse_boot_argn("herohot", &hot, sizeof(hot));
 +	PE_parse_boot_argn("heroveryhot", &veryhot, sizeof(veryhot));
