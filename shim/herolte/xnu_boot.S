@@ -18,6 +18,13 @@ _start:
 entry:
     msr daifset, #15
     mov x19, x0              /* FDT from S-Boot */
+    /* Clear a stale Samsung recovery request. S-Boot reads PMU INFORM3 on
+     * reset; TWRP's reset arms it with 0x12345674, and with USB attached a
+     * shutdown can leave it set, so the next cold boot goes back to TWRP. */
+    ldr x0, =0x105c0000
+    str wzr, [x0, #0x808]    /* INFORM2 */
+    str wzr, [x0, #0x80c]    /* INFORM3: no reboot mode */
+    dsb sy
     mrs x20, CurrentEL
     mrs x21, sctlr_el1
     /* Log page 0x8ffff000, below the XNU RAM window; XNU marks +0x100. */
